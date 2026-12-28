@@ -10,22 +10,18 @@ class Node:
 
 class Solution:
     def flatten(self, head: 'Optional[Node]') -> 'Optional[Node]':
-        res=[]
-        def flat(cur):
-            while cur!=None:
-                res.append(cur)
-                if cur.child!=None:
-                    flat(cur.child)
-                cur=cur.next
-        flat(head)
-        for i in range(0,len(res)):
-            res[i].child=None
-            if i==0:
-                res[i].prev=None
-            else:
-                res[i].prev=res[i-1]
-            if i==len(res)-1:
-                res[i].next=None
-            else:
-                res[i].next=res[i+1]
+        curr=head
+        while curr!=None:
+            if curr.child!=None:
+                next_node=curr.next
+                curr.next=curr.child
+                curr.next.prev=curr
+                tail=curr.child
+                while tail.next!=None:
+                    tail=tail.next
+                tail.next=next_node
+                if next_node!=None:
+                    next_node.prev=tail
+                curr.child=None
+            curr=curr.next
         return head
